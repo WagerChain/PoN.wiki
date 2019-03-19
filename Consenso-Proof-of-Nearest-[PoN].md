@@ -52,6 +52,7 @@ El protocolo PoN introduce nuevas características ajustadas a la necesidad de n
 |Consenso:|Nuestro mecanismo exige un trabajo que asegura la red, con la misma oportunidad para cada uno de los nodos participantes. PoN genera un constructor de bloque de manera totalmente aleatoria, impredecible e inmanipulable; solo entre los nodos que están activos y procesando las transacciones.|
 |Recompensa:|Las recompensas tienen mayor distribución. Dada la alta participación de nodos, las recompensas no tienen que ser altas y se reduce el costo de sostenimiento de la red. En nuestro proyecto se estiman bloques cada 5 segundos y esto equivale a 17,280\* recompensas cada 24 horas contra ~144 en Bitcoin.|
 |Participación:|Existirá la mayor cantidad de mineros ya que no se necesita fuerza de cómputo, y la oportunidad de recompensa es real. Pueden ingresar, salir o pausar la minería en cualquier momento. Tampoco pueden sumar fuerzas para actuar como uno solo rompiendo los pool de minería y forzándolos a participar como nodos totalmente independientes.|
+
 \* También puede existir método de multi-recompensa involucrando a los **mediadores**.
 
 ## 5. La Prueba de Cercanía
