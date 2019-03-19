@@ -84,12 +84,12 @@ Para realizar este cálculo nos basamos en los principios básicos de geometría
 
 Para facilitar el concepto se expone este ejercicio como ejemplo en un plano bidimensional (2D), dirección de 8 bits y coordenadas de solo 4 bits:
 
-![Cálculo de cercanía nd2](https://commons.wikimedia.org/wiki/File:PoN_dg2_Calc.png)
+![Cálculo de cercanía nd2](https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/PoN_dg2_Calc.png/800px-PoN_dg2_Calc.png)
 
 ### 5.3 Compensación de oportunidad
 Ahora bien, podremos detectar que un nodo cuya dirección lo ubique más cerca al centro del espacio tetra-dimensional, tendría mayor oportunidad que un nodo al cual su dirección lo ubique cerca de una de las “esquinas” de dicho espacio. Para compensar esto, y que todos los nodos tengan exactamente la misma posibilidad, el espacio será replicado en cada una de sus caras, aristas y vértices para que el nodo realice el cálculo desde todos los puntos de todos los espacios. Por ejemplo, si fuera un espacio bidimensional, se necesitaría replicar 32-1 = 8 veces el espacio.
 
-![Compensación de oportunidad en PoN](https://commons.wikimedia.org/wiki/File:PoN_esp-repli-2D.png)
+![Compensación de oportunidad en PoN](https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/PoN_esp-repli-2D.png/800px-PoN_esp-repli-2D.png)
 
 De esta manera para un espacio tetra-dimensional (4D), resultarán un total de 34-1 = 80 réplicas desde las que se debe hacer el cálculo.
 ## 6. Trabajo de los mineros
@@ -140,7 +140,7 @@ Los tiempos se deben parametrizar inicialmente y pueden ir desde segundos hasta 
 También se debe considerar que los avances brindarán en muy poco tiempo la facilidad de crear bloques en periodos muy cortos, tal vez mili segundos. Por ahora nos tenemos que enfocar en tener el tiempo necesario para conseguir la sincronía de la red y la unanimidad en las transacciones listadas para procesar en cada bloque. Recordemos que todos los nodos deben llegar a una misma raíz Merkle de las transacciones a procesar antes de incluir la propia transacción de recompensa.\
 PoN ha estimado tres lapsos de tiempo dentro de cada periodo para asignarlos a una tarea cada uno: Sincronización, concurso y validación. Es claro que la validación es la que menor tiempo requiere, seguida del concurso donde se presentarán las “reclamaciones” y el que merece el mayor tiempo es la sincronización. Por esta razón se propone una relación porcentual sobre cualquiera que sea el tiempo definido. 80% sincronización, 15% concurso y 5% validación. Para nuestra propuesta inicial de 5 segundos se entendería así:
 
-![Tiempos de validación en PoN](https://commons.wikimedia.org/wiki/File:PoN_block_time.jpg)
+![Tiempos de validación en PoN](https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/PoN_block_time.jpg/800px-PoN_block_time.jpg)
 
 Aunque el procesamiento es mínimo y los nodos tienen muy baja carga computacional, se puede considerar también desplazar la construcción y validación del bloque más al futuro para agregar tiempo a la sincronización, o incluso dilatar el tiempo hasta 2 bloques de procesamiento. Sin embargo esto agregaría tiempo a la confirmación de transacción procesada aunque es mínimo.
 ### 7.8 Protocolo de unanimidad
@@ -160,7 +160,7 @@ Esto supone algunas otras exigencias del modelo como seleccionar pares por compl
 ### 7.11 Bifurcaciones
 En teoría no deberían existir bifurcaciones a excepción de un aislamiento de la red que es poco probable. Sin embargo se debe considerar una solución. Dado que los periodos de bloques son fijos, no habrá cadena más larga en caso de una bifurcación y tampoco una prueba de trabajo mayor. En cambio, se podrá saber qué cadena ha sido validada por más nodos estimando la suma algebraica de las distancias de reclamación (nd2) resultantes desde la bifurcación. La distancia de reclamación de cada bloque hace parte del encabezado en el bloque posterior. La suma más corta será la cadena válida. Mientras más nodos honestos validen, la distancia de reclamación (nd2) será mucho menor siendo mucho más exigente para un atacante superar esta exigencia.
 
-![Resolución de bifurcaciones](https://commons.wikimedia.org/wiki/File:PoN_fork_resolution.jpg)
+![Resolución de bifurcaciones](https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/PoN_fork_resolution.jpg/800px-PoN_fork_resolution.jpg)
 
 ## 8. Análisis
 Consideraciones a tener en cuenta y abiertas a discusión con la comunidad.
