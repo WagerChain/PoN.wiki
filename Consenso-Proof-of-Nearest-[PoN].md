@@ -50,19 +50,20 @@ El protocolo PoN introduce nuevas características ajustadas a la necesidad de n
 |Transacciones:|En los actuales protocolos las transacciones son recogidas selectivamente. Si las soluciones blockchain quieren superar a los actuales sistemas de pago centralizados, se debe hacer que todas las transacciones tengan la misma importancia y sean procesadas sin prioridades. Para nuestra solución esta característica es mandatoria.|
 |Duración del bloque:|En el protocolo PoN la duración de cada bloque es fija. El periodo de minado debe ser parametrizado y puede ir desde segundos hasta minutos, pero asegurando los tiempos mínimos que requiere el protocolo para garantizar la sincronía de los nodos en transacciones recogidas.|
 |Consenso:|Nuestro mecanismo exige un trabajo que asegura la red, con la misma oportunidad para cada uno de los nodos participantes. PoN genera un constructor de bloque de manera totalmente aleatoria, impredecible e inmanipulable; solo entre los nodos que están activos y procesando las transacciones.|
-|Recompensa:|Las recompensas tienen mayor distribución. Dada la alta participación de nodos, las recompensas no tienen que ser altas y se reduce el costo de sostenimiento de la red. En nuestro proyecto se estiman bloques cada 5 segundos y esto equivale a 17,280 recompensas cada 24 horas contra ~144 en Bitcoin.|
+|Recompensa:|Las recompensas tienen mayor distribución. Dada la alta participación de nodos, las recompensas no tienen que ser altas y se reduce el costo de sostenimiento de la red. En nuestro proyecto se estiman bloques cada 5 segundos y esto equivale a 17,280\* recompensas cada 24 horas contra ~144 en Bitcoin.|
 |Participación:|Existirá la mayor cantidad de mineros ya que no se necesita fuerza de cómputo, y la oportunidad de recompensa es real. Pueden ingresar, salir o pausar la minería en cualquier momento. Tampoco pueden sumar fuerzas para actuar como uno solo rompiendo los pool de minería y forzándolos a participar como nodos totalmente independientes.|
+\* También puede existir método de multi-recompensa involucrando a los **mediadores**.
 
 ## 5. La Prueba de Cercanía
 El protocolo PoN se basa en un cálculo de distancia geométrica entre dos puntos localizados dentro de un espacio tetra-dimensional (4D). Cada nodo tendrá un resultado diferente pero determinístico de este cálculo y con este participará en una competencia que arrojará el nodo constructor. El nodo que calcule y reclame con la menor distancia, será el constructor.\
-Esta distancia representa una proporcionalidad inversa con la cantidad de nodos participantes y se  entiende como un umbral de dificultad para los demás nodos. Si el universo de reclamación es desde 0 hasta una distancia máxima D, la reclamación R mínima esperada para n nodos es:
+Esta distancia representa una proporcionalidad inversa con la cantidad de nodos participantes y se  entiende como un _umbral de dificultad_ para los demás nodos. Si el universo de reclamación es desde 0 hasta una distancia máxima D, la reclamación R mínima esperada para n nodos es:
 
-R≅D/n
+`R ≅ D/n`
 
 Tener en cuenta que no se necesita conocer la cantidad de nodos participando y tampoco que todos reporten su resultado. Cada nodo reclama solo si su distancia calculada es menor que el umbral de reclamación y es menor que la reclamación menor vigente. Técnicamente se necesita solo 20 reclamaciones para elegir un ganador de entre más de 1 millón de participantes. La 1a reclamación descalifica 500 mil nodos, la 2ª descalifica otros 250 mil, la 3ª descalifica otros 125 mil, etc.\
 Si llamamos n a los posibles nodos participantes y q a la cantidad de reclamaciones, entonces para q = 20 tenemos que:
 
-n=2^q=2^20=1,048,576 nodos
+`n = 2^q = 2^20 = 1,048,576 nodos`
 
 Esto no limita la cantidad de reclamaciones recibidas. Pueden llegar muchas más debido a los tiempos necesarios para que cada nodo conozca la menor reclamación vigente.
 ### 5.1 Localización de los puntos
@@ -79,19 +80,19 @@ El segundo punto (P2) contra el que se calculará la distancia o cercanía, ser�
 ### 5.2 Cálculo de la cercanía
 Para realizar este cálculo nos basamos en los principios básicos de geometría (teorema de Pitágoras). Sin embargo la distancia resultante con la cual se hace la reclamación estará expresada como el cuadrado de la distancia real (nd2). Esto con la finalidad de poder entregar enteros binarios ya que calcular la raíz cuadrada implicaría fracciones binarias no convenientes en la expresión. Sin embargo, aunque el resultado altera las proporciones, conserva el estricto orden en la competencia de cercanía que estamos realizando.
 
-`[nd2](P1,P2)=(x2-x1)^2 + (y2-y1)^2 + (z2-z1)^2 + (w2-w1)^2`\
-`[nd2](P1,P2)=0x93652e23e6000abba245edeb3a612d31`
+`[nd2](P1,P2) = (x2-x1)^2 + (y2-y1)^2 + (z2-z1)^2 + (w2-w1)^2`\
+`[nd2](P1,P2) = 0x93652e23e6000abba245edeb3a612d31`
 
 Para facilitar el concepto se expone este ejercicio como ejemplo en un plano bidimensional (2D), dirección de 8 bits y coordenadas de solo 4 bits:
 
 ![Cálculo de cercanía nd2](https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/PoN_dg2_Calc.png/800px-PoN_dg2_Calc.png)
 
 ### 5.3 Compensación de oportunidad
-Ahora bien, podremos detectar que un nodo cuya dirección lo ubique más cerca al centro del espacio tetra-dimensional, tendría mayor oportunidad que un nodo al cual su dirección lo ubique cerca de una de las “esquinas” de dicho espacio. Para compensar esto, y que todos los nodos tengan exactamente la misma posibilidad, el espacio será replicado en cada una de sus caras, aristas y vértices para que el nodo realice el cálculo desde todos los puntos de todos los espacios. Por ejemplo, si fuera un espacio bidimensional, se necesitaría replicar 32-1 = 8 veces el espacio.
+Ahora bien, podremos detectar que un nodo cuya dirección lo ubique más cerca al centro del espacio tetra-dimensional, tendría mayor oportunidad que un nodo al cual su dirección lo ubique cerca de una de las “esquinas” de dicho espacio. Para compensar esto, y que todos los nodos tengan exactamente la misma posibilidad, el espacio será replicado en cada una de sus caras, aristas y vértices para que el nodo realice el cálculo desde todos los puntos de todos los espacios. Por ejemplo, si fuera un espacio bidimensional, se necesitaría replicar 3^2-1 = 8 veces el espacio.
 
 ![Compensación de oportunidad en PoN](https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/PoN_esp-repli-2D.png/800px-PoN_esp-repli-2D.png)
 
-De esta manera para un espacio tetra-dimensional (4D), resultarán un total de 34-1 = 80 réplicas desde las que se debe hacer el cálculo.
+De esta manera para un espacio tetra-dimensional (4D), resultarán un total de 3^4-1 = 80 réplicas desde las que se debe hacer el cálculo.
 ## 6. Trabajo de los mineros
 El trabajo de los mineros consiste en realizar una tarea única cada que se está construyendo un bloque. En este trabajo, la dirección del minero es muy importante ya que cumple varias funciones.
 * Es la dirección donde se deposita y prueba la pertenencia de la UTXO habilitante para poder participar.
@@ -152,7 +153,7 @@ Aunque los bloques inicialmente serán muy pequeños, al hacer el ejercicio con 
 
 `Tamaño Cadena (año) = (8 MB)/(5 s) * (86400 s)/(1 d) * (365 d)/(1 año) = 48.12 TB/año`
 
-Tener en cuenta que este es un cálculo extremo. Por ahora se espera que todos los nodos puedan mantener una copia completa de la cadena hasta que la carga exija realizar una distribución. Para esto se está estudiando un modelo híbrido entre full y light node. Si en el futuro un nodo necesita reclamar espacio, se permitirá almacenar solo algunos bloques específicos pero manteniendo los encabezados de toda la cadena. Para garantizar una distribución total y balanceada de la cadena se aprovecha la existencia fija de la dirección del nodo en formato de 256 bits. Teniendo en cuenta los últimos n bites de la dirección, se solicita al nodo conservar todos los bloques cuyo hash, también termine en los mismos n bites. Solo considerando n=8 (1 byte) ya tenemos una distribución de 28=256. Lo que reducirá ampliamente el almacenamiento.
+Tener en cuenta que este es un cálculo extremo. Por ahora se espera que todos los nodos puedan mantener una copia completa de la cadena hasta que la carga exija realizar una distribución. Para esto se está estudiando un modelo híbrido entre full y light node. Si en el futuro un nodo necesita reclamar espacio, se permitirá almacenar solo algunos bloques específicos pero manteniendo los encabezados de toda la cadena. Para garantizar una distribución total y balanceada de la cadena se aprovecha la existencia fija de la dirección del nodo en formato de 256 bits. Teniendo en cuenta los últimos n bites de la dirección, se solicita al nodo conservar todos los bloques cuyo hash, también termine en los mismos n bites. Solo considerando n=8 (1 byte) ya tenemos una distribución de 2^8 = 256. Lo que reducirá ampliamente el almacenamiento.
 
 `Almacenamiento nodo (año) = (8 MB)/(5 s) * (86400 s)/(1 d) * (365 d)/(1 año) * 1/256 = 192.48 GB/año`
 
@@ -238,7 +239,7 @@ Proof of Nearest es un método de consenso totalmente novedoso que soluciona los
 ### Copyright
 
 Copyright ©2018-2019 by Fabio Gómez <ceo@wagerchain.org>\
-Holder ID sha256:`9a42d006673d30a3ef4351dfb3b05e04c49e518a254a8253159e177c3b342850`\
+Holder ID sha256: `9a42d006673d30a3ef4351dfb3b05e04c49e518a254a8253159e177c3b342850`\
 Proof in BTC Tx: `0f9c9a32adc20eea24039c6327a4e611da49c67143d9a022a9882bdffee1394a`\
 This document is dual-licensed under the Creative-Commons BY-SA license v4.0 and the Open Publication License v1.0 with the following license-options:\
 Distribution of substantively modified versions of this document is prohibited without the explicit permission of the copyright holder. Distribution of the work or derivative of the work in any standard (paper) book form is prohibited unless prior permission is obtained from the copyright holder.
