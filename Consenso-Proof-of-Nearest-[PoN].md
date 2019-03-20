@@ -5,7 +5,7 @@ Actualizaciones: [https://github.com/WagerChain/PoN/wiki](https://github.com/Wag
 [Version PDF](http://bit.ly/PoN_V02)
 
 ## 1. Resumen
-Proof of Nearest (PoN) es una propuesta de consenso que permite crear una red no permisionada eficiente, neutral, segura, con bajo costo y libertad de participación, donde no es relevante la fuerza de cómputo y tampoco la mayor capacidad económica. Tal como lo planteó inicialmente Satoshi Nakamoto  en su White paper, PoN busca rescatar el concepto de “1 CPU = 1 Voto”, pero además hacer resistencia a mining pools, rentas de hashrate en la nube y a la ventaja que supone una mayor fuerza computacional de ASIC/GPU/FPGA. PoN genera entropía en la selección del constructor proponiendo un nuevo mecanismo de “elección aleatoria” y es resultado de una “competencia” donde en cada bloque se genera un reto que se hace exponencialmente más exigente en cuanto crezca la participación de nodos. Cada nodo existe en la red como un único, tiene la misma oportunidad que cada otro nodo y no puede sumar fuerzas con otros para favorecer su elección como constructor. Ningún nodo tiene una exigencia mínima de recursos; simplemente si no son suficientes, puede o no alcanzar a realizar la tarea que a su vez, le permita participar por ser el siguiente constructor del bloque. Si no lo logra, completa la tarea fuera de tiempo, sigue ayudando a asegurar la red de manera permanente y buscando participación efectiva en los siguientes bloques. Cuenta con capacidad de alta transaccionabilidad (TPS)  para cubrir por de más la demanda actual. La flexibilidad de PoN permite continuar escalando dinámicamente a la par que los avances en la conectividad puedan aumentar la velocidad de propagación en la red. Los tiempos cortos de construcción de bloque en PoN y los múltiples incentivos, permiten una mayor distribución de recompensa entre los mineros. La flexibilidad, incentivos, facilidad de participación, resistencia a las agrupaciones y el bajo costo, fomentan la existencia de muchos más nodos que cualquier red actual.\
+Proof of Nearest (PoN) es una propuesta de consenso que permite crear una red no permisionada eficiente, neutral, segura, con bajo costo y libertad de participación, donde no es relevante la fuerza de cómputo y tampoco la mayor capacidad económica. Tal como lo planteó inicialmente Satoshi Nakamoto  en su White paper, PoN busca rescatar el concepto de “1 CPU = 1 Voto”, pero además hacer resistencia a mining pools, rentas de hashrate en la nube y a la ventaja que supone una mayor fuerza computacional de ASIC/GPU/FPGA. PoN genera entropía en la selección del constructor proponiendo un nuevo mecanismo de “elección aleatoria” y es resultado de una “competencia” donde en cada bloque se genera un reto que se hace exponencialmente más exigente en cuanto crezca la participación de nodos. Cada nodo existe en la red como un único, tiene la misma oportunidad que cada otro nodo y no puede sumar fuerzas con otros para favorecer su elección como constructor. Ningún nodo tiene una exigencia mínima de recursos; simplemente si no son suficientes, puede o no alcanzar a realizar la tarea que a su vez, le permita participar por ser el siguiente constructor del bloque. Si no lo logra, completa la tarea fuera de tiempo, sigue ayudando a asegurar la red de manera permanente y buscando participación efectiva en los siguientes bloques. Cuenta con capacidad de alta transaccionabilidad (TPS)  para cubrir por de más la demanda actual. La flexibilidad de PoN permite continuar escalando dinámicamente a la par que los avances en la conectividad puedan aumentar la velocidad de propagación en la red. Los tiempos cortos de construcción de bloque en PoN y los múltiples incentivos, permiten una mayor distribución de recompensa entre los mineros. La flexibilidad, incentivos, facilidad de participación, resistencia a las agrupaciones y el bajo costo, fomentan la existencia de muchos más nodos que cualquier red actual.
 >El concepto de PoN puede ser en parte adaptado para optimizar otras blockchain existentes como Bitcoin sin que esta tenga que abandonar PoW, pero haciéndola mucho más eficiente alcanzando significativos ahorros de energía. Esta solución se propone en un documento aparte.
 
 ## 2. Motivación
@@ -59,12 +59,12 @@ El protocolo PoN introduce nuevas características ajustadas a la necesidad de n
 El protocolo PoN se basa en un cálculo de distancia geométrica entre dos puntos localizados dentro de un espacio tetra-dimensional (4D). Cada nodo tendrá un resultado diferente pero determinístico de este cálculo y con este participará en una competencia que arrojará el nodo constructor. El nodo que calcule y reclame con la menor distancia, será el constructor.\
 Esta distancia representa una proporcionalidad inversa con la cantidad de nodos participantes y se  entiende como un _umbral de dificultad_ para los demás nodos. Si el universo de reclamación es desde 0 hasta una distancia máxima D, la reclamación R mínima esperada para n nodos es:
 
-`R ≅ D/n`
+![](https://upload.wikimedia.org/wikipedia/commons/a/a1/Pon_formula_001.png)
 
 Tener en cuenta que no se necesita conocer la cantidad de nodos participando y tampoco que todos reporten su resultado. Cada nodo reclama solo si su distancia calculada es menor que el umbral de reclamación y es menor que la reclamación menor vigente. Técnicamente se necesita solo 20 reclamaciones para elegir un ganador de entre más de 1 millón de participantes. La 1a reclamación descalifica 500 mil nodos, la 2ª descalifica otros 250 mil, la 3ª descalifica otros 125 mil, etc.\
 Si llamamos n a los posibles nodos participantes y q a la cantidad de reclamaciones, entonces para q = 20 tenemos que:
 
-`n = 2^q = 2^20 = 1,048,576 nodos`
+![](https://upload.wikimedia.org/wikipedia/commons/2/23/Pon_formula_002.png)
 
 Esto no limita la cantidad de reclamaciones recibidas. Pueden llegar muchas más debido a los tiempos necesarios para que cada nodo conozca la menor reclamación vigente.
 ### 5.1 Localización de los puntos
@@ -81,8 +81,7 @@ El segundo punto (P2) contra el que se calculará la distancia o cercanía, ser�
 ### 5.2 Cálculo de la cercanía
 Para realizar este cálculo nos basamos en los principios básicos de geometría (teorema de Pitágoras). Sin embargo la distancia resultante con la cual se hace la reclamación estará expresada como el cuadrado de la distancia real (nd2). Esto con la finalidad de poder entregar enteros binarios ya que calcular la raíz cuadrada implicaría fracciones binarias no convenientes en la expresión. Sin embargo, aunque el resultado altera las proporciones, conserva el estricto orden en la competencia de cercanía que estamos realizando.
 
-`[nd2](P1,P2) = (x2-x1)^2 + (y2-y1)^2 + (z2-z1)^2 + (w2-w1)^2`\
-`[nd2](P1,P2) = 0x93652e23e6000abba245edeb3a612d31`
+![](https://upload.wikimedia.org/wikipedia/commons/7/79/Pon_formula_003.png)
 
 Para facilitar el concepto se expone este ejercicio como ejemplo en un plano bidimensional (2D), dirección de 8 bits y coordenadas de solo 4 bits:
 
@@ -134,7 +133,7 @@ Cada nodo estará obligado a validar cada una de las transacciones ya que no rec
 Siendo los periodos de duración de bloque fijos, es evidente que el tamaño del bloque debe ser dinámico. La pregunta es: **¿Hasta qué tamaño?**\
 PoN tiene una gran ventaja y es que el proceso de construcción del bloque se puede realizar en tiempos muy pequeños, generando a su vez, bloques pequeños. Sin tener en cuenta los tiempos de propagación necesarios (que veremos en Tiempos de Bloque) pensemos en que la tecnología nos permite fácilmente construir bloque de 8 MB sin mayores problemas y para nuestro caso, esto puede suceder cada 5 segundos. Para Bitcoin las transacciones básicas ocupan entre 200 y 500 bytes dependiendo del número de direcciones involucradas. Asumamos el mayor valor y estimamos que:
 
-`TPS = (8 MB)/(500 Bytes) * 1/(5 s) = (8,388,608 Bytes)/(500 Bytes) * 1/(5 s) = 3,355.44 TPS`
+![](https://upload.wikimedia.org/wikipedia/commons/8/85/Pon_formula_004.png)
 
 Este valor de 3,355 TPS supera ampliamente la tasa de transacción efectiva actual de Visa que se estima en 2,000 TPS. Así que PoN garantiza de lejos las altas tasas de transaccionabilidad que son demandadas hoy como canal de pago, y además tiene capacidad de escalar dinámicamente siendo mantenida por los nodos que tienen los recursos necesarios para atender esa demanda. Así se incentiva a los demás nodos a que mejoren sus recursos de conectividad y almacenamiento sin excluirlos de la red en ningún momento. Todo esto ocurre sin ninguna necesidad de actualización en el código.
 ### 7.7 Tiempos de bloque
@@ -152,11 +151,11 @@ Para evitar que lleguen reclamaciones tardías desestabilizando la unanimidad, l
 ### 7.10 Almacenamiento
 Aunque los bloques inicialmente serán muy pequeños, al hacer el ejercicio con una estimación al límite de bloques de 8 MB cada 5 segundos obtendríamos un resultado de casi 50 TB por cada año (ignorando los encabezados). Esta es una carga muy alta para los nodos comunes a los que pretendemos facilitar la participación.
 
-`Tamaño Cadena (año) = (8 MB)/(5 s) * (86400 s)/(1 d) * (365 d)/(1 año) = 48.12 TB/año`
+![](https://upload.wikimedia.org/wikipedia/commons/0/01/Pon_formula_005.png)
 
 Tener en cuenta que este es un cálculo extremo. Por ahora se espera que todos los nodos puedan mantener una copia completa de la cadena hasta que la carga exija realizar una distribución. Para esto se está estudiando un modelo híbrido entre full y light node. Si en el futuro un nodo necesita reclamar espacio, se permitirá almacenar solo algunos bloques específicos pero manteniendo los encabezados de toda la cadena. Para garantizar una distribución total y balanceada de la cadena se aprovecha la existencia fija de la dirección del nodo en formato de 256 bits. Teniendo en cuenta los últimos n bites de la dirección, se solicita al nodo conservar todos los bloques cuyo hash, también termine en los mismos n bites. Solo considerando n=8 (1 byte) ya tenemos una distribución de 2^8 = 256. Lo que reducirá ampliamente el almacenamiento.
 
-`Almacenamiento nodo (año) = (8 MB)/(5 s) * (86400 s)/(1 d) * (365 d)/(1 año) * 1/256 = 192.48 GB/año`
+![](https://upload.wikimedia.org/wikipedia/commons/b/b4/Pon_formula_006.png)
 
 Esto supone algunas otras exigencias del modelo como seleccionar pares por complemento y no por cercanía o por latencia, intercambio inmediato de transacciones en historia, etc.
 ### 7.11 Bifurcaciones
@@ -172,11 +171,11 @@ El protocolo elimina el poder de sumar las oportunidades bajo un único nodo fre
 Un ataque de este tipo no es viable. En PoN se necesita mucho más que el 51% para dominar la cadena. Un atacante tendría que conseguir por lo menos las seis menores distancias de reclamación para manipular el protocolo de unanimidad eliminando o alterando sus transacciones. Teniendo en cuenta que la facilidad de participación, sumado al rompimiento de los pool de minería aumenta considerablemente la existencia de nodos, será extremadamente difícil, costoso y arriesgado para éste, igualar y superar la cantidad de nodos honestos. Puede incluso desconocer la cantidad real de nodos trabajando ya que muchos solo son visibles al momento de reclamar una recompensa. Sin embargo están en la oscuridad trabajando y aumentando la dificultad para el atacante. Si existieran 500 mil nodos honestos, un atacante tendría que crear +500 mil direcciones diferentes, depositar y crear las UTXO habilitantes en cada una de ellas, esperar el tiempo reglamentario y crear 500 mil nodos con diferentes IP, con la probabilidad solo de ~1.56% de alcanzar las distancias más cortas requeridas para construir su bloque fraudulento.\
 En probabilidad esto es una combinación donde se deben obtener r de n resultados. Siendo r las reclamaciones requeridas y n la cantidad de resultados generados por n nodos activos, las posibles combinaciones C serían:
 
-`C(n,r) = n! / r!(n-r)!`
+![]( https://upload.wikimedia.org/wikipedia/commons/4/45/Pon_formula_007.png)
 
 Para estimar la probabilidad de éxito de un atacante alcanzando las 6 menores reclamaciones, se debe considerar como combinaciones posibles las que generen todos los nodos (honestos + atacantes) y como intentos, las combinaciones que genere solo el atacante. Llamaremos h a los nodos honestos y a a los nodos de taque. Para estimar la probabilidad de éxito PE de un atacante:
 
-`PE = C(a,6) / C(h+a),6)`
+![](https://upload.wikimedia.org/wikipedia/commons/8/8b/Pon_formula_008.png)
 
 Si se presentara un ataque con un equilibrio 50/50 de nodos honestos/fraudulentos, la probabilidad de éxito sería solo de ~1.56% como se aprecia en la siguiente tabla:
 
@@ -198,8 +197,7 @@ Si el atacante quisiera alcanzar una probabilidad de éxito de solo el 50% tendr
 
 Si deseamos visualizar de otra manera, llamaremos a las reclamaciones ganadoras en su orden r1, r2, ···, r6, siendo r1 la menor reclamación. Tendríamos que la probabilidad de éxito PE para un atacante con el 50% de nodos en la red es:
 
-`PE = P_r1*P_r2*P_r3*P_r4*P_r5*P_r6`\
-`PE = 0.5*~0.5*~0.5*~0.5*~0.5*~0. 5 ≅ 0.015625 ≅ 1.56%`
+![](https://upload.wikimedia.org/wikipedia/commons/7/79/Pon_formula_009.png)
 
 ### 8.3 Sobre ataque Sybil
 En edición_
