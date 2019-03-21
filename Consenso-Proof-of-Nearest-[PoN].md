@@ -28,7 +28,7 @@ Nuestro reto fue es encontrar una eficiente y segura solución alternativa que f
 En resumen, se quiere conservar el espíritu de competencia propuesto por Nakamoto con PoW pero sin fuerza de cómputo. Sin posibilidad de concentraciones de poder por capacidad computacional, económica o por delegación como en PoS y DPoS. Soluciones de mejoras como ProgPoW están orientadas a hacer resistencia a los dispositivos ASIC pero no logran abrir la puerta a la participación masiva desde dispositivos comunes como CPU’s. Otras alternativas como PoET están atadas al uso de hardware específico como Intel® SGX  que igual dificulta la participación. PoN podría entenderse como una alternativa a estas soluciones con gran flexibilidad de participación. Lo entenderemos más adelante.
 
 ## 4. La solución
-La teoría de juegos, sigue siendo un factor determinante. El método debe conseguir el equilibrio de Cournot y Nash haciendo que todos los participantes asuman la misma estrategia y se asegure que prime la conveniente honestidad en la red para tener su mejor beneficio. PoN lo consigue como 
+La teoría de juegos, sigue siendo un factor determinante. El método debe conseguir el equilibrio de Cournot y Nash haciendo que todos los participantes asuman la misma estrategia y se asegure que prime la conveniente honestidad en la red para tener su mejor beneficio. PoN lo consigue!\
 La integración del método **“PoN as Random Leader Election for Blockchain Systems”** que explico brevemente y profundizo en otro documento, garantiza entropía cumpliendo con las condiciones necesarias:
 *	**Terminación:**	La elección debe finalizar en un tiempo finito.
 *	**Singularidad:**	Hay exactamente un nodo líder
@@ -123,6 +123,7 @@ Dado que el espíritu de PoN es eliminar por completo la oportunidad que daría 
 ### 7.2 UTXO habilitante
 Esta transacción de salida se construye con un script especial que identifica su función y habilita restricciones de gasto. Si la dirección que la contiene es incluida en la lista negra, esta será bloqueada temporal o permanentemente. El gasto de una UTXO habilitante solo se hace efectivo después de N bloques. Esto con la finalidad de extender el periodo de inclusión en la lista negra si se detecta como nodo fraudulento. Veremos la importancia de esta restricción en caso de un ataque.\
 El saldo en una UTXO habilitante puede fijarse o ser considerado dinámicamente de acuerdo al umbral arrojado por la cantidad de nodos participando. En cualquier caso debe suponer una enorme inversión con riesgo de pérdida para un posible atacante.
+La existencia de UTXO habilitantes funciona también como una métrica de nodos y valor respaldando la seguridad de la red.
 ### 7.3 Registro de transacciones
 Cada nodo está obligado estampar el tiempo de recepción con su propio reloj, a verificar la cuenta, la firma y validar la transacción solicitada antes de propagarla a sus pares conectados. También debe enviar el hash de la transacción directamente a los nodos mediadores que están procesando el protocolo de unanimidad.
 ### 7.4 Selección de transacciones
