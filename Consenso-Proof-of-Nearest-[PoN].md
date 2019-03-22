@@ -56,7 +56,10 @@ El protocolo PoN introduce nuevas características ajustadas a la necesidad de n
 \* También puede existir método de multi-recompensa involucrando a los **mediadores**.
 
 ## 5. La Prueba de Cercanía
-El protocolo PoN se basa en un cálculo de distancia geométrica entre dos puntos localizados dentro de un espacio tetra-dimensional (4D). Cada nodo tendrá un resultado diferente pero determinístico de este cálculo y con este participará en una competencia que arrojará el nodo constructor. El nodo que calcule y reclame con la menor distancia, será el constructor.\
+El protocolo PoN se basa en un cálculo de distancia geométrica entre dos puntos localizados dentro de un espacio tetra-dimensional (4D). Cada nodo tendrá un resultado diferente pero determinístico de este cálculo y con este participará en una competencia que arrojará el nodo constructor. El nodo que calcule y reclame con la menor distancia, será el constructor.
+
+![](https://upload.wikimedia.org/wikipedia/commons/e/ef/PoN_nd2-elect-proc.png)
+
 Esta distancia representa una proporcionalidad inversa con la cantidad de nodos participantes y se  entiende como un _umbral de dificultad_ para los demás nodos. Si el universo de reclamación es desde 0 hasta una distancia máxima D, la reclamación R mínima esperada para n nodos es:
 
 ![](https://upload.wikimedia.org/wikipedia/commons/a/a1/Pon_formula_001.png)
@@ -113,6 +116,8 @@ Cada minero participante, deberá realizar el siguiente procedimiento para valid
 9.	Reconstruir el bloque con sus propias transacciones en memoria incluyendo la transacción de recompensa a la dirección del nodo con la reclamación ganadora.
 10.	Recalcular nd2 (con P1 de nodo constructor) y si el resultado corresponde con el nd2 reclamado, se valida la “existencia de la UTXO habilitante”, y luego el bloque pasa a la cadena haciéndose verdadero por cada uno de los mineros que lo validaron.
 11.	Si el resultado no corresponde, se valida la menor reclamación siguiente sucesivamente y se castiga a los reclamantes fraudulentos incluyéndolos en la lista negra .
+
+![](https://upload.wikimedia.org/wikipedia/commons/7/78/PoN_nd2-calc_claim.png)
 
 Cabe anotar que este proceso muy sencillo, reúne las mejores características de los protocolos actuales creando una tarea y competencia como en PoW, y solucionando los retos en la participación de PoS. También garantiza total descentralización sin delegaciones de poder ni procesos de votación como DPoS. Un minero con poder económico sólo puede aumentar sus ingresos creando muchos nodos que a su vez aseguran la red y aumentan la dificultad en la competencia. Un ASIC  será un real desperdicio de capacidad, las piscinas de minería no tienen sentido al no ser posible enviar los fondos a una dirección administradora que sería diferente de la propia, y las granjas de minería no son viables al no ser necesario hashrate ni haber ninguna forma de demostrar que se está realizando el trabajo contratado. La única opción viable es el Cloud Computing que también resulta ser beneficioso como se podrá entender más adelante.
 
