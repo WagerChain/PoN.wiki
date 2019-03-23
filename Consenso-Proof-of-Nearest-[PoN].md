@@ -58,7 +58,7 @@ El protocolo PoN introduce nuevas características ajustadas a la necesidad de n
 ## 5. La Prueba de Cercanía
 El protocolo PoN se basa en un cálculo de distancia geométrica entre dos puntos localizados dentro de un espacio tetra-dimensional (4D). Cada nodo tendrá un resultado diferente pero determinístico de este cálculo y con este participará en una competencia que arrojará el nodo constructor. El nodo que calcule y reclame con la menor distancia, será el constructor.
 
-![](https://upload.wikimedia.org/wikipedia/commons/e/ef/PoN_nd2-elect-proc.png)
+![](https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/PoN_nd2-elect-proc.png/800px-PoN_nd2-elect-proc.png)
 
 Esta distancia representa una proporcionalidad inversa con la cantidad de nodos participantes y se  entiende como un _umbral de dificultad_ para los demás nodos. Si el universo de reclamación es desde 0 hasta una distancia máxima D, la reclamación R mínima esperada para n nodos es:
 
@@ -88,12 +88,12 @@ Para realizar este cálculo nos basamos en los principios básicos de geometría
 
 Para facilitar el concepto se expone este ejercicio como ejemplo en un plano bidimensional (2D), dirección de 8 bits y coordenadas de solo 4 bits:
 
-![Cálculo de cercanía nd2](https://upload.wikimedia.org/wikipedia/commons/thumb/0/05/PoN_dg2_Calc.png/800px-PoN_dg2_Calc.png)
+![Cálculo de cercanía nd2](https://upload.wikimedia.org/wikipedia/commons/thumb/4/47/PoN_nd2-example_2D.png/800px-PoN_nd2-example_2D.png)
 
 ### 5.3 Compensación de oportunidad
 Ahora bien, podremos detectar que un nodo cuya dirección lo ubique más cerca al centro del espacio tetra-dimensional, tendría mayor oportunidad que un nodo al cual su dirección lo ubique cerca de una de las “esquinas” de dicho espacio. Para compensar esto, y que todos los nodos tengan exactamente la misma posibilidad, el espacio será replicado en cada una de sus caras, aristas y vértices para que el nodo realice el cálculo desde todos los puntos de todos los espacios. Por ejemplo, si fuera un espacio bidimensional, se necesitaría replicar 3^2-1 = 8 veces el espacio.
 
-![Compensación de oportunidad en PoN](https://upload.wikimedia.org/wikipedia/commons/thumb/6/6d/PoN_esp-repli-2D.png/800px-PoN_esp-repli-2D.png)
+![Compensación de oportunidad en PoN](https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/PoN_nd2-replicated-spaces_2D.png/800px-PoN_nd2-replicated-spaces_2D.png)
 
 De esta manera para un espacio tetra-dimensional (4D), resultarán un total de 3^4-1 = 80 réplicas desde las que se debe hacer el cálculo.
 ## 6. Trabajo de los mineros
@@ -117,7 +117,7 @@ Cada minero participante, deberá realizar el siguiente procedimiento para valid
 10.	Recalcular nd2 (con P1 de nodo constructor) y si el resultado corresponde con el nd2 reclamado, se valida la “existencia de la UTXO habilitante”, y luego el bloque pasa a la cadena haciéndose verdadero por cada uno de los mineros que lo validaron.
 11.	Si el resultado no corresponde, se valida la menor reclamación siguiente sucesivamente y se castiga a los reclamantes fraudulentos incluyéndolos en la lista negra .
 
-![](https://upload.wikimedia.org/wikipedia/commons/7/78/PoN_nd2-calc_claim.png)
+![](https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/PoN_nd2-calc_claim.png/800px-PoN_nd2-calc_claim.png)
 
 Cabe anotar que este proceso muy sencillo, reúne las mejores características de los protocolos actuales creando una tarea y competencia como en PoW, y solucionando los retos en la participación de PoS. También garantiza total descentralización sin delegaciones de poder ni procesos de votación como DPoS. Un minero con poder económico sólo puede aumentar sus ingresos creando muchos nodos que a su vez aseguran la red y aumentan la dificultad en la competencia. Un ASIC  será un real desperdicio de capacidad, las piscinas de minería no tienen sentido al no ser posible enviar los fondos a una dirección administradora que sería diferente de la propia, y las granjas de minería no son viables al no ser necesario hashrate ni haber ninguna forma de demostrar que se está realizando el trabajo contratado. La única opción viable es el Cloud Computing que también resulta ser beneficioso como se podrá entender más adelante.
 
@@ -167,7 +167,7 @@ Esto supone algunas otras exigencias del modelo como seleccionar pares por compl
 ### 7.11 Bifurcaciones
 En teoría no deberían existir bifurcaciones a excepción de un aislamiento de la red que es poco probable. Sin embargo se debe considerar una solución. Dado que los periodos de bloques son fijos, no habrá cadena más larga en caso de una bifurcación y tampoco una prueba de trabajo mayor. En cambio, se podrá saber qué cadena ha sido validada por más nodos estimando la suma algebraica de las distancias de reclamación (nd2) resultantes desde la bifurcación. La distancia de reclamación de cada bloque hace parte del encabezado en el bloque posterior. La suma más corta será la cadena válida. Mientras más nodos honestos validen, la distancia de reclamación (nd2) será mucho menor siendo mucho más exigente para un atacante superar esta exigencia.
 
-![Resolución de bifurcaciones](https://upload.wikimedia.org/wikipedia/commons/thumb/f/ff/PoN_fork_resolution.jpg/800px-PoN_fork_resolution.jpg)
+![Resolución de bifurcaciones](https://upload.wikimedia.org/wikipedia/commons/thumb/1/10/PoN_fork_resolution.png/800px-PoN_fork_resolution.png)
 
 ## 8. Análisis
 Consideraciones a tener en cuenta y abiertas a discusión con la comunidad.
