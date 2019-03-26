@@ -56,7 +56,7 @@ El protocolo PoN introduce nuevas características ajustadas a la necesidad de n
 \* También puede existir método de multi-recompensa involucrando a los **mediadores**.
 
 ## 5. La Prueba de Cercanía
-El protocolo PoN se basa en un cálculo de distancia geométrica entre dos puntos localizados dentro de un espacio tetra-dimensional (4D). Cada nodo tendrá un resultado diferente pero determinístico de este cálculo y con este participará en una competencia que arrojará el nodo constructor. El nodo que calcule y reclame con la menor distancia, será el constructor.
+El algoritmo PoN se basa en un cálculo de distancia geométrica entre dos puntos localizados dentro de un espacio tetra-dimensional (4D). Cada nodo tendrá un resultado diferente pero determinístico de este cálculo y con este participará en una competencia que arrojará el nodo constructor. El nodo que calcule y reclame con la menor distancia, será el constructor.
 
 ![](https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/PoN_nd2-elect-proc.png/800px-PoN_nd2-elect-proc.png)
 
@@ -246,5 +246,5 @@ Proof of Nearest es un método de consenso totalmente novedoso que soluciona los
 Copyright ©2018-2019 by Fabio Gómez <ceo@wagerchain.org>\
 Holder ID sha256: `9a42d006673d30a3ef4351dfb3b05e04c49e518a254a8253159e177c3b342850`\
 Proof in BTC Tx: `0f9c9a32adc20eea24039c6327a4e611da49c67143d9a022a9882bdffee1394a`\
-This document is dual-licensed under the Creative-Commons BY-SA license v4.0 and the Open Publication License v1.0 with the following license-options:\
+This document is dual-licensed under the [Creative-Commons BY-SA license v4.0](https://creativecommons.org/licenses/by-sa/4.0/) and the [Open Publication License v1.0](http://www.opencontent.org/openpub/) with the following license-options:\
 Distribution of substantively modified versions of this document is prohibited without the explicit permission of the copyright holder. Distribution of the work or derivative of the work in any standard (paper) book form is prohibited unless prior permission is obtained from the copyright holder.
