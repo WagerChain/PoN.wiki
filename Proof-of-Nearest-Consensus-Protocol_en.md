@@ -2,7 +2,7 @@
 By Fabio Gómez\
 E-mail: [ceo@wagerchain.org](mailto:ceo@wagerchain.org)\
 Updates: [https://github.com/WagerChain/PoN/wiki](https://github.com/WagerChain/PoN/wiki)\
-[PDF version](http://bit.ly/PoN_V02)
+[PDF version (ES)](http://bit.ly/PoN_V02)
 
 ## 1. Abstract
 Proof of Nearest (PoN) is a consensus proposal that allows the creation of an efficient, neutral, secure and permissionless network with low cost and freedom of participation, where the computing power and the greater economic capacity are not relevant. As initially proposed by Satoshi Nakamoto in his White paper, PoN seeks to rescue the concept of "1 CPU = 1 Vote", but also to resist mining pools, hashrate rents in the cloud and the advantage of a greater computational force of ASIC / GPU / FPGA. PoN generates entropy in the selection of the constructor proposing a new mechanism of "random election" and is the result of a "competition" where each block generates a challenge that becomes exponentially more demanding as the participation of nodes grows. Each node exists in the network as a single node, has the same opportunity as each other node and can not join forces with others to favor its choice as a constructor. No node has a minimum requirement of resources; simply if they are not enough, may or may not achieve to perform the task that in turn, allow you to participate by being the next constructor of the block. If you do not succeed, complete the task out of time, continue helping to secure the network permanently and seeking effective participation in the following blocks. It has high transaction capacity (TPS) to cover the current demand for more. The flexibility of PoN allows to continue scaling dynamically at the same time that advances in connectivity can increase the speed of propagation in the network. The short block construction times in PoN and the multiple incentives allow a greater distribution of reward among the miners. The flexibility, incentives, ease of participation, resistance to clusters and low cost, encourage the existence of many more nodes than any current network.
@@ -42,7 +42,7 @@ In addition, it considers very favorable characteristics for permissionless dist
 
 As in PoW all the nodes have a same challenge although some can complete it faster than others due to their computational strength, in PoN they all also have the same challenge, but only one way of solving it, the computational force being irrelevant. However, the concept of difficulty is maintained, which in turn increases with the increase of nodes that carry out this challenge. The task is unique per node / block and neither can join forces to reduce the difficulty. To make resistance to many replicas of different nodes under a single control, technical and economic restrictions are added. The existence of nodes is limited by public IP and a formula estimates a value in the native currency that must exist for a previous period and without movements, as proof of belonging. A new standard script can be considered as _pay-to-enabler_ to create a specific UTXO for that purpose. We will call it "enabling UTXO".\
 With PoN any user with any device (including CPU's) can be part of the network simply by having their UTXO enabled and running the service on their computer. The miner will have available to spend his enabling UTXO while he is honest, and may also participate continuously or for periods of time such as working hours for example. Spending your enabling UTXO only means that you can not claim if you are favored in the competition, losing the opportunity to be a builder and therefore your reward. To return to the network, must deposit to your address and wait for the time required. Pausing your participation a few minutes, hours or days implies that you do not process your "task" and therefore you are giving up the opportunity to be the block builder during that time. You can restart your work at any time and continue to participate normally.
-### 4.1. features
+### 4.1. Features
 The PoN protocol introduces new features adjusted to the need of our project, but some can be adopted or not, according to individual requirements.
 
 | Feature | Description |
@@ -56,7 +56,7 @@ The PoN protocol introduces new features adjusted to the need of our project, bu
 \* There may also be a multi-reward method involving **mediators**.
 
 ## 5. The Proof of Nearest
-The PoN protocol is based on a geometric distance calculation between two points located within a four-dimensional space (4D). Each node will have a different but deterministic result of this calculation and with this it will participate in a competition that will throw the constructor node. The node that calculates and claims with the least distance will be the constructor.
+The PoN algorithm is based on a geometric distance calculation between two points located within a four-dimensional space (4D). Each node will have a different but deterministic result of this calculation and with this it will participate in a competition that will throw the constructor node. The node that calculates and claims with the least distance will be the constructor.
 
 ![](https://upload.wikimedia.org/wikipedia/commons/thumb/e/ef/PoN_nd2-elect-proc.png/800px-PoN_nd2-elect-proc.png)
 
@@ -81,7 +81,7 @@ The second point (P2) against which the distance or proximity will be calculated
 `Ex. Resulting Hash: 6d29e07e097ae9f175d54f10124484e8d4d0a820cf795aa05ed8095eed1f9de5`\
 `Coordinates: x2 = 6d29e07e097ae9f1 y2 = 75d54f10124484e8 z2 = d4d0a820cf795aa0 w2 = 5ed8095eed1f9de5`
 
-### 5.2 Calculation of proximity
+### 5.2 Calculation of Proximity
 To make this calculation we rely on the basic principles of geometry (Pythagorean theorem). However, the resulting distance with which the claim is made will be expressed as the square of the real distance (nd2). This is for the purpose of being able to deliver binary integers, since calculating the square root would imply binary fractions that are not convenient in the expression. However, although the result alters the proportions, it retains the strict order in the proximity competition that we are carrying out.
 
 ![](https://upload.wikimedia.org/wikipedia/commons/7/79/Pon_formula_003.png)
@@ -127,7 +127,7 @@ The result nd2 of thousands of processing by thousands of honest nodes, also yie
 ## 7. Other considerations
 ### 7.1 Enabling nodes
 Since the spirit of PoN is to completely eliminate the opportunity that would give more computing power, the miners could look for other alternatives that would increase the probability of obtaining the reward for closing a block. One of these alternatives could be to create many virtual machines (VMs) within a single computer. In theory, it should not matter if we think that n virtual machines are really acting as n nodes that in turn are helping to guard and verify the information independently. They are also contributing to build more proximity results that make the challenge more difficult for an attacker. However, this would affect the possibility of the nodes that carry out the process from single computers in the home or office and again the democratic spirit of PoN would be lost. To avoid this, the first step is to limit the number of nodes under the same public IP address. And second, without becoming a proof of stake, demand the existence of the enabling UTXO that fulfills important functions.
-### 7.2 enabling UTXO
+### 7.2 Enabling UTXO
 This output transaction is built with a special script that identifies its function and enables spending restrictions. If the address that contains it is included in the blacklist, it will be blocked temporarily or permanently. The spend of an enabling UTXO only becomes effective after N blocks. This in order to extend the period of inclusion in the blacklist if it is detected as a fraudulent node. We will see the importance of this restriction in case of an attack.
 The balance in an enabling UTXO can be fixed or be considered dynamically according to the threshold thrown by the number of participating nodes. In any case it must be a huge investment with risk of loss for a possible attacker.
 The existence of enabling UTXOs also functions as a metric of nodes and value supporting network security.
@@ -137,7 +137,7 @@ Each node is obliged to stamp the reception time with its own clock, verify the 
 The design is oriented to collect all transactions and a protocol defines unanimity and order in the construction. This limits the search for more opportunities by changing or combining the amount and/or order of transactions collected. In PoN there is no NONCE and although each node builds the block independently, the only possible difference is its same reward transaction that is also constructed in a single way.
 ### 7.5 Creation of the Block
 Each node will be obliged to validate each of the transactions since it does not receive the complete block and, instead, must be sure to obey the unanimity protocol to build the same block as the other nodes, otherwise an invalid claim will be made temporarily freeze or lose your enabling UTXO. Each reward claim is only made by reporting its own address and the claimed distance to the nodes that are processing the unanimity protocol. In this way, the other nodes can not receive a block or fraudulent transaction since with the same transactions collected independently, will build the block again adding the reward transaction of the claimant, processing it and verifying that the distance claimed is correct. If everything coincides, it becomes a valid block within its chain.
-### 7.6 Block sizes
+### 7.6 Block Sizes
 Since the block duration periods are fixed, it is evident that the size of the block must be dynamic. The question is: **Up to what size?**\
 PoN has a great advantage and is that the process of building the block can be done in very small times, generating small blocks in turn. Without taking into account the necessary propagation times (which we will see in Block Times) let us think that technology allows us to easily build an 8 MB block without major problems and for our case, this can happen every 5 seconds. For Bitcoin, the basic transactions occupy between 200 and 500 bytes depending on the number of addresses involved. Let's assume the greatest value and we estimate that:
 
@@ -152,9 +152,9 @@ PoN has estimated three time lapses within each period to assign them to a task 
 ![PoN validation times](https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/PoN_block_time.jpg/800px-PoN_block_time.jpg)
 
 Although the processing is minimal and the nodes have very low computational load, it can also be considered to move the construction and validation of the block more to the future to add time to the synchronization, or even to dilate the time to 2 processing blocks. However, this would add time to the processed transaction confirmation, although it is minimal.
-### 7.8 Protocol of unanimity
+### 7.8 Protocol of Unanimity
 The protocol is executed by 11 nodes that we will call **"mediators"**. It continues to make use of the entropy generated in PoN. Although only a few nd2 distance claims are needed to get to be the constructor, it is certain that a large number will arrive due to the delays that the nodes have in knowing the current minor claim. The nodes that made the eleven (11) minor claims in block n-1, will be the mediators in block n. Among these, a protocol that guarantees unanimity is activated and a table is generated with the transactions to be processed. Upon completion, the resulting Merkle tree is replicated to the network so that each node can validate it against its own root and eliminate or request differences in transactions. Note the entropy in the selection of these 11 nodes as well as the certainty that they are active. There is also no possibility to predict them or to reach prior agreements. The protocol can be executed with fewer participants if the 11 mediators are not integrated. To encourage full participation, it is considered rewarding in the following transaction and/or punishing his absence with temporary blocking.
-### 7.9 Reception of claims
+### 7.9 Reception of Claims
 To prevent late claims from destabilizing unanimity, the eleven mediating nodes also activate a protocol that defines in consensus the valid claims among those received within the time limit set for this. These are responsible for replicating the winning distance and the corresponding address to the network so that each one can validate and secure the block.
 ### 7.10 Storage
 Although the blocks initially will be very small, when doing the exercise with an estimate to the block limit of 8 MB every 5 seconds we would obtain a result of almost 50 TB per year (ignoring the headers). This is a very high burden for the common nodes to which we intend to facilitate participation.
@@ -247,5 +247,5 @@ Proof of Nearest is a totally new method of consensus that solves the problems o
 Copyright ©2018-2019 by Fabio Gómez <ceo@wagerchain.org>\
 Holder ID sha256: `9a42d006673d30a3ef4351dfb3b05e04c49e518a254a8253159e177c3b342850`\
 Proof in BTC Tx: `0f9c9a32adc20eea24039c6327a4e611da49c67143d9a022a9882bdffee1394a`\
-This document is dual-licensed under the Creative-Commons BY-SA license v4.0 and the Open Publication License v1.0 with the following license-options:\
+This document is dual-licensed under the [Creative-Commons BY-SA license v4.0](https://creativecommons.org/licenses/by-sa/4.0/) and the [Open Publication License v1.0](http://www.opencontent.org/openpub/) with the following license-options:\
 Distribution of substantively modified versions of this document is prohibited without the explicit permission of the copyright holder. Distribution of the work or derivative of the work in any standard (paper) book form is prohibited unless prior permission is obtained from the copyright holder.
