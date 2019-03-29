@@ -2,7 +2,7 @@
 Por Fabio Gómez\
 E-mail: [ceo@wagerchain.org](mailto:ceo@wagerchain.org)\
 Actualizaciones: [https://github.com/WagerChain/PoN/wiki](https://github.com/WagerChain/PoN/wiki)\
-[Version PDF](http://bit.ly/PoN_V02)
+[Version PDF]
 
 ## 1. Resumen
 Proof of Nearest (PoN) es una propuesta de consenso que permite crear una red no permisionada eficiente, neutral, segura, con bajo costo y libertad de participación, donde no es relevante la fuerza de cómputo y tampoco la mayor capacidad económica. Tal como lo planteó inicialmente Satoshi Nakamoto  en su White paper, PoN busca rescatar el concepto de “1 CPU = 1 Voto”, pero además hacer resistencia a mining pools, rentas de hashrate en la nube y a la ventaja que supone una mayor fuerza computacional de ASIC/GPU/FPGA. PoN genera entropía en la selección del constructor proponiendo un nuevo mecanismo de “elección aleatoria” y es resultado de una “competencia” donde en cada bloque se genera un reto que se hace exponencialmente más exigente en cuanto crezca la participación de nodos. Cada nodo existe en la red como un único, tiene la misma oportunidad que cada otro nodo y no puede sumar fuerzas con otros para favorecer su elección como constructor. Ningún nodo tiene una exigencia mínima de recursos; simplemente si no son suficientes, puede o no alcanzar a realizar la tarea que a su vez, le permita participar por ser el siguiente constructor del bloque. Si no lo logra, completa la tarea fuera de tiempo, sigue ayudando a asegurar la red de manera permanente y buscando participación efectiva en los siguientes bloques. Cuenta con capacidad de alta transaccionabilidad (TPS)  para cubrir por de más la demanda actual. La flexibilidad de PoN permite continuar escalando dinámicamente a la par que los avances en la conectividad puedan aumentar la velocidad de propagación en la red. Los tiempos cortos de construcción de bloque en PoN y los múltiples incentivos, permiten una mayor distribución de recompensa entre los mineros. La flexibilidad, incentivos, facilidad de participación, resistencia a las agrupaciones y el bajo costo, fomentan la existencia de muchos más nodos que cualquier red actual.
@@ -174,36 +174,7 @@ Consideraciones a tener en cuenta y abiertas a discusión con la comunidad.
 ### 87.1 Sobre los pool de minería
 El protocolo elimina el poder de sumar las oportunidades bajo un único nodo frente a la blockchain como en PoW. De esta manera todos estarán obligados a funcionar como nodos independientes y esto aumentará la cantidad de nodos de minería en la red. Si desearan compartir utilidades, deberán hacerlo bajo acuerdos ajenos a la red y con mecanismos externos de confianza ya que la recompensa llegará a la única dirección del nodo reclamante y poseedor de la UTXO habilitante. Además el mecanismo de pagos distribuidos en cortos lapsos, no fomenta la existencia de este tipo de agrupaciones.
 ### 8.2 Sobre ataque 51%
-Un ataque de este tipo no es viable. En PoN se necesita mucho más que el 51% para dominar la cadena. Un atacante tendría que conseguir por lo menos las seis menores distancias de reclamación para manipular el protocolo de unanimidad eliminando o alterando sus transacciones. Teniendo en cuenta que la facilidad de participación, sumado al rompimiento de los pool de minería aumenta considerablemente la existencia de nodos, será extremadamente difícil, costoso y arriesgado para éste, igualar y superar la cantidad de nodos honestos. Puede incluso desconocer la cantidad real de nodos trabajando ya que muchos solo son visibles al momento de reclamar una recompensa. Sin embargo están en la oscuridad trabajando y aumentando la dificultad para el atacante. Si existieran 500 mil nodos honestos, un atacante tendría que crear +500 mil direcciones diferentes, depositar y crear las UTXO habilitantes en cada una de ellas, esperar el tiempo reglamentario y crear 500 mil nodos con diferentes IP, con la probabilidad solo de ~1.56% de alcanzar las distancias más cortas requeridas para construir su bloque fraudulento.\
-En probabilidad esto es una combinación donde se deben obtener _**k**_ de _**n**_ resultados. Siendo _**k**_ las reclamaciones requeridas y _**n**_ la cantidad de resultados generados por _**N**_ nodos activos, las posibles combinaciones _**C**_ serían:
-
-![]( https://upload.wikimedia.org/wikipedia/commons/2/2a/Pon_formula_010.png)
-
-Para estimar la probabilidad de éxito de un atacante alcanzando las 6 menores reclamaciones, se debe considerar como combinaciones posibles las que generen todos los nodos (honestos + atacantes) y como intentos, las combinaciones que genere solo el atacante. Llamaremos _**h**_ a los nodos honestos y _**a**_ a los nodos de taque. Para estimar la probabilidad de éxito _**PE**_ de un atacante:
-
-![](https://upload.wikimedia.org/wikipedia/commons/8/8b/Pon_formula_008.png)
-
-Si se presentara un ataque con un equilibrio 50/50 de nodos honestos/fraudulentos, la probabilidad de éxito sería solo de ~1.56% como se aprecia en la siguiente tabla:
-
-|Nodos honestos [h]|Nodos ataque [a]|Prob. de Éxito [PE]|% Éxito|
-|-----------:|-----------:|-----------:|-----------:|
-|1,000|1,000|0.01550793|1.55079300%|
-|10,000|10,000|0.01561328|1.56132824%|
-|100,000|100,000|0.01562383|1.56238281%|
-|1,000,000|1,000,000|0.01562488|1.56248828%|
-
-Si el atacante quisiera alcanzar una probabilidad de éxito de solo el 50% tendría que sumar bajo su control 8.17 veces la cantidad de nodos honestos:
-
-|Nodos honestos [h]|Nodos ataque [a]|Prob. de Éxito [PE]|% Éxito|
-|-----------:|-----------:|-----------:|-----------:|
-|1,000|8,170|0.50006831|50.00683120%|
-|10,000|81,700|0.50015847|50.01584719%|
-|100,000|817,000|0.50016749|50.01674850%|
-|1,000,000|8,170,000|0.50016839|50.01683863%|
-
-Si deseamos visualizar de otra manera, llamaremos a las reclamaciones ganadoras en su orden r1, r2, ···, r6, siendo r1 la menor reclamación. Tendríamos que la probabilidad de éxito PE para un atacante con el 50% de nodos en la red es:
-
-![](https://upload.wikimedia.org/wikipedia/commons/7/79/Pon_formula_009.png)
+Un ataque de este tipo no es viable. En PoN se necesita mucho más que el 51% para dominar la cadena. Un atacante tendría que conseguir por lo menos las seis menores distancias de reclamación para manipular el protocolo de unanimidad eliminando o alterando sus transacciones. Teniendo en cuenta que la facilidad de participación, sumado al rompimiento de los pool de minería aumenta considerablemente la existencia de nodos, será extremadamente difícil, costoso y arriesgado para éste, igualar y superar la cantidad de nodos honestos. Puede incluso desconocer la cantidad real de nodos trabajando ya que muchos solo son visibles al momento de reclamar una recompensa. Sin embargo están en la oscuridad trabajando y aumentando la dificultad para el atacante. Si existieran 500 mil nodos honestos, un atacante tendría que crear +500 mil direcciones diferentes, depositar y crear las UTXO habilitantes en cada una de ellas, esperar el tiempo reglamentario y crear 500 mil nodos con diferentes IP.\
 
 ### 8.3 Sobre ataque Sybil
 En edición_
